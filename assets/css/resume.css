@@ -1,0 +1,119 @@
+/* Resume page. Screen layout first, print stylesheet at the bottom. */
+.resume {
+  max-width: 1200px; margin: 0 auto;
+  padding: clamp(40px, 6vw, 64px) var(--pad) clamp(56px, 8vw, 88px);
+  display: flex; flex-direction: column; gap: 40px;
+}
+.print-head { display: none; }
+
+/* Header */
+.resume-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; }
+.resume-title { display: flex; flex-direction: column; gap: 12px; }
+.resume-title h1 { font-size: clamp(56px, 7vw, 96px); }
+.resume-sub { font-size: 18px; color: var(--soft); }
+.btn-line { border-color: var(--line-2); color: var(--cream); font-weight: 400; background: none; }
+.btn-line:hover { border-color: var(--orange); color: var(--orange); }
+
+/* Order bar */
+.order-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 18px 20px; background: var(--panel); border-radius: 18px; }
+.no-js .order-bar { display: none; }
+.order-label { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+.order-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.order-buttons button {
+  font-family: var(--mono); font-size: 14px; padding: 12px 20px; min-height: 44px; border-radius: 999px; cursor: pointer;
+  background: none; color: var(--cream); border: 1px solid var(--line-2); transition: background .2s, color .2s, border-color .2s;
+}
+.order-buttons button:hover { border-color: var(--orange); color: var(--orange); }
+.order-buttons button[aria-pressed="true"] { background: var(--orange); color: var(--bg); border-color: var(--orange); font-weight: 700; }
+.order-note { font-size: 14px; color: var(--muted); margin-left: auto; }
+@media (max-width: 760px) { .order-note { margin-left: 0; flex-basis: 100%; } }
+
+/* Two columns that wrap to one */
+.resume-layout { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+.experience { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.resume-side { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+.label { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); font-weight: 400; line-height: 1.4; }
+
+/* Jobs: data order in the HTML; other lenses use CSS order until JS moves the nodes. */
+.jobs { display: flex; flex-direction: column; gap: 14px; }
+[data-role="production"] .job { order: var(--production); }
+[data-role="games"] .job { order: var(--games); }
+[data-role="marketing"] .job { order: var(--marketing); }
+.job { border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.job-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px; }
+.job-title { font-size: clamp(24px, 2.6vw, 30px); line-height: 1.05; }
+.job-dates { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.job-org { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 16px; color: var(--soft); }
+.tag { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--cream); border: 1px solid var(--line-2); padding: 3px 8px; border-radius: 6px; background: var(--panel); }
+.tag-data { background: var(--violet-2); }
+.tag-games { background: var(--violet); }
+.tag-community { background: var(--panel-3); }
+.job-points { margin: 4px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.5; color: var(--cream); }
+.job-points li::marker { color: var(--orange); }
+
+@media (max-width: 480px) { .job { padding: 20px 18px; } }
+
+/* Skills */
+.skills, .certs, .education { display: flex; flex-direction: column; gap: 14px; }
+.skill-group { background: var(--panel); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+.skill-name { font-size: 24px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.chips li { font-size: 14px; background: var(--line); color: var(--cream); padding: 6px 10px; border-radius: 8px; }
+
+/* Certifications */
+.cert-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.cert { border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: flex; flex-direction: column-reverse; gap: 4px; }
+.cert.is-honors { border-color: var(--blush); }
+.cert-name { font-weight: 700; font-size: 17px; line-height: 1.35; }
+.cert-meta { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cert.is-honors .cert-meta { color: var(--blush); }
+.edu-line { font-size: 16px; color: var(--cream); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+
+/* Bison */
+.resume-bison { display: flex; align-items: flex-end; gap: 8px; }
+.resume-bison img { width: 120px; height: auto; flex: 0 0 auto; }
+.resume-bison .bubble { margin-bottom: 40px; }
+
+/* ---------- Print: a clean black-on-white, single-column resume ---------- */
+@media print {
+  @page { size: Letter; margin: 0.5in 0.6in; }
+  html, body { background: #fff !important; color: #000 !important; }
+  body { font-family: var(--sans); font-size: 10pt; line-height: 1.32; }
+  *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
+  a { color: #000 !important; text-decoration: none; }
+  .resume-head, .order-bar, .resume-bison, .tag { display: none !important; }
+
+  .resume { display: block; max-width: none; padding: 0; margin: 0; }
+  .print-head { display: block; margin-bottom: 12pt; padding-bottom: 8pt; border-bottom: 1.5pt solid #000; }
+  .print-name { font-family: var(--serif); font-weight: 600; font-size: 22pt; line-height: 1.1; }
+  .print-contact { margin-top: 3pt; font-size: 9.5pt; display: flex; flex-wrap: wrap; gap: 0 6pt; }
+
+  .resume-layout, .experience, .resume-side, .skills, .certs, .education { display: block; }
+  .experience, .resume-side > section { margin-bottom: 10pt; }
+  .label {
+    display: block; color: #000; font-family: var(--sans); font-weight: 700; font-size: 10.5pt; letter-spacing: .12em;
+    border-bottom: .75pt solid #000; padding-bottom: 2pt; margin-bottom: 6pt; break-after: avoid;
+  }
+
+  .jobs { gap: 7pt; }
+  .job { border: 0; border-radius: 0; padding: 0; gap: 1pt; break-inside: avoid; }
+  .job-title { font-family: var(--sans); font-weight: 700; font-size: 10.5pt; line-height: 1.25; }
+  .job-dates { font-family: var(--sans); font-size: 9.5pt; color: #000; }
+  .job-org { font-size: 10pt; color: #000; font-style: italic; }
+  .job-points { margin-top: 2pt; padding-left: 14pt; gap: 1pt; font-size: 10pt; line-height: 1.32; color: #000; }
+  .job-points li::marker { color: #000; }
+
+  .skill-group { display: block; background: none; padding: 0; border-radius: 0; margin-bottom: 2pt; break-inside: avoid; }
+  .skill-name { display: inline; font-family: var(--sans); font-weight: 700; font-size: 10pt; }
+  .skill-name::after { content: ": "; }
+  .chips { display: inline; }
+  .chips li { display: inline; background: none; padding: 0; border-radius: 0; font-size: 10pt; color: #000; }
+  .chips li:not(:last-child)::after { content: ", "; }
+
+  .cert-list { gap: 2pt; }
+  .cert { display: block; border: 0; border-radius: 0; padding: 0; break-inside: avoid; }
+  .cert-name { font-size: 10pt; }
+  .cert-meta, .cert.is-honors .cert-meta { font-family: var(--sans); font-size: 10pt; letter-spacing: 0; text-transform: none; color: #000; }
+  .cert-meta::before { content: ", "; }
+  .edu-line { border: 0; padding: 0; border-radius: 0; font-size: 10pt; color: #000; }
+}

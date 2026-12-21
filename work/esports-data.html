@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did Fearless Draft make pro League of Legends fresher? · Kamryn Tate</title>
+<meta name="description" content="The 10 most-picked champions fell from 31% to 24% of picks after the rule, but Game 1 got less varied. A self-directed analysis of 72,978 pro games.">
+<link rel="canonical" href="https://kamryntate.com/work/esports-data.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kamryn Tate">
+<meta property="og:title" content="Did Fearless Draft make pro League of Legends fresher?">
+<meta property="og:description" content="The 10 most-picked champions fell from 31% to 24% of picks after the rule, but Game 1 got less varied. A self-directed analysis of 72,978 pro games.">
+<meta property="og:url" content="https://kamryntate.com/work/esports-data.html">
+<meta property="og:image" content="https://kamryntate.com/assets/img/case/esports-thumb.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15134F">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/case.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+<nav class="site-nav has-line" aria-label="Main">
+  <a class="brand" href="../index.html">Kamryn Tate<span>*</span></a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../index.html#work" aria-current="page">Work</a></li>
+    <li><a href="../play.html">Play</a></li>
+    <li><a href="../about.html">About</a></li>
+    <li><a href="../resume.html">Resume</a></li>
+  </ul>
+</nav>
+</header>
+<main id="main">
+<article>
+  <div class="wrap case-head">
+    <a class="back-link" href="../index.html?role=data#work">← All work</a>
+    <h1>Did Fearless Draft make pro League of Legends fresher?</h1>
+    <p class="case-lede">The 10 most-picked champions fell from 31% to 24% of picks after the rule, but Game 1 got less varied. A self-directed analysis of 72,978 pro games.</p>
+    <figure class="case-hero"><img src="../assets/img/case/esports-thumb.jpg" alt="Chart of champion variety in pro League of Legends before and after Fearless Draft" width="1600" height="900"></figure>
+  </div>
+  <div class="wrap case-layout">
+    <aside aria-label="Project facts"><dl class="facts"><div><dt>Type</dt><dd>Self-directed project on public data. Not Riot Games work.</dd></div><div><dt>Tools</dt><dd>SQL (DuckDB), Python, interactive dashboard</dd></div><div><dt>Data</dt><dd>72,978 pro games, 2020 to August 2026</dd></div><a class="btn btn-primary" href="esports-data-dashboard.html">Open the dashboard →</a></dl></aside>
+    <div class="prose">
+<p><strong>Yes, but not in Game 1.</strong> With the rule, the ten most-picked champions went from 31% of all picks to 24%, and late games became far more varied. Opening games became less varied.</p>
+<figure><img src="../assets/img/case/esports-by-game.jpg" alt="Different champions in 50 games, by game in the series, before and after Fearless Draft" loading="lazy" width="1600" height="717"><figcaption>Different champions in 50 games, by game in the series, before and after Fearless Draft</figcaption></figure>
+
+<h2>The question</h2>
+<p>In 2025, Riot Games made Fearless Draft the standard for pro League of Legends series: once a champion is played, nobody can pick it again in that series. <a href="https://lolesports.com/en-US/news/fearless-draft-takes-over-2025/" rel="noopener">Riot said</a> it expected more champion diversity, and cited positive fan feedback, but that announcement gave no numbers.</p>
+<p>So, for someone who plans league formats or broadcasts: <strong>did the rule deliver variety, where did it show up, and did it make series more one-sided?</strong></p>
+<h2>What I'd recommend</h2>
+<ol>
+<li><strong>Keep the rule.</strong> It did what it was meant to do, and the evidence holds up in a fair test (below).</li>
+<li><strong>Treat Game 1 as the unsolved part.</strong> Every series opens with it, and it now shows 79 different champions in 50 games, down from 88. Trial a change in a developmental league first, the way Korea's second league tried Fearless before the top league did.</li>
+<li><strong>Prepare broadcasts for long series.</strong> In Games 4 and 5, 56% of picks now come from outside the season's 40 most-played champions, up from 27%. Player stats, graphics and caster notes need to go deeper for a series that goes long.</li>
+<li><strong>Watch best-of-5 sweeps.</strong> They rose from 28% to 39% of series. The sample is small, so this is a flag and not a finding.</li>
+</ol>
+<h2>What the data shows</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>LCK, LPL, LEC and LCS, January to August</th>
+<th>Before (2022-24)</th>
+<th>With Fearless (2025-26)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Different champions in a three-game series</td>
+<td>21</td>
+<td>30 (guaranteed by the rule)</td>
+</tr>
+<tr>
+<td>Share of picks going to the 10 most-picked champions</td>
+<td>31%</td>
+<td>24%</td>
+</tr>
+<tr>
+<td>Different champions in 50 games, all games</td>
+<td>89</td>
+<td>92</td>
+</tr>
+<tr>
+<td>Different champions in 50 games, Game 1</td>
+<td>88</td>
+<td>79</td>
+</tr>
+<tr>
+<td>Different champions in 50 games, Games 4 and 5</td>
+<td>90</td>
+<td>114</td>
+</tr>
+<tr>
+<td>Best-of-3 series that ended in a sweep</td>
+<td>60%</td>
+<td>59%</td>
+</tr>
+<tr>
+<td>Best-of-5 series that ended in a sweep</td>
+<td>28%</td>
+<td>39%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first row is the rule doing its job by definition. The rest is what teams chose to do with it.</p>
+<p>The season-wide number barely moved, from 89 to 92, because Game 1 pulled against the later games. The rule spread picks more evenly far more than it added new champions.</p>
+<h2>The fair test</h2>
+<p>Comparing years has a weakness: patches also change which champions get played. In summer 2024 there was a natural experiment. Korea's second league, LCK CL, switched to Fearless while the top league, LCK, did not. They played in the same months on the same patches.</p>
+<figure><img src="../assets/img/case/esports-fair-test.jpg" alt="LCK CL and LCK variety, spring to summer, in 2024 and 2023" loading="lazy" width="1600" height="686"><figcaption>LCK CL and LCK variety, spring to summer, in 2024 and 2023</figcaption></figure>
+
+<ul>
+<li>LCK CL went from 75 to 85 different champions in 50 games. LCK went from 77 to 75.</li>
+<li>The gap is <strong>about 12 champions in LCK CL's favor</strong>, with a 95% range of 6 to 18.</li>
+<li>In 2023, when neither league switched, the same calculation gives about -5, with a range of -11 to 2. Leagues do drift apart a little on their own, but not by 12 in this direction.</li>
+</ul>
+<p>This test doesn't show Fearless shrinking Game 1: Game 1 variety slipped in both leagues that summer. So the Game 1 drop in the top leagues is real, but <strong>the cause is open</strong>. It could be teams playing their best champions first, or the 2025 and 2026 patches.</p>
+<h2>How it was done</h2>
+<ol>
+<li><strong>Source.</strong> 72,978 pro games from 2020 to August 2026, with every pick. The before-and-after comparison uses 2,730 complete series from the four main leagues.</li>
+<li><strong>Cleaning.</strong> Only complete best-of-3 and best-of-5 series count. In the four main leagues, 50 incomplete series were dropped across seven seasons.</li>
+<li><strong>Finding the rule.</strong> The data doesn't say which events used Fearless, so a query detects it: if no champion is ever repeated in any series, the rule was on. It flags all 82 top-tier events since 2025 that have at least two such series, and none before. It also caught a 2024 LPL event with a team-only version of the rule, which is left out of "before".</li>
+<li><strong>Fair counting.</strong> More games means more champions, so seasons are compared on the number expected in 50 random games.</li>
+<li><strong>Checking.</strong> Seven data checks must pass before anything is exported. A separate script recalculates the main numbers from the raw files another way, and they match.</li>
+</ol>
+<p>The answer also holds when I include every top-tier league, use only LCK and LPL, use 100 games instead of 50, or start the baseline in 2020.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>No audience data.</strong> This measures variety, not whether fans enjoyed it. Viewership by game number is the first thing I'd add.</li>
+<li><strong>Other changes overlap.</strong> Patches, league formats and the 2026 First Selection rule changed in the same period.</li>
+<li><strong>Best-of-5 samples are small.</strong> 216 series before and 190 after. Most of the rise in sweeps comes from the LPL.</li>
+<li><strong>2026 is partial.</strong> The data stops on August 31, so every year is cut to January through August. Worlds is not included.</li>
+<li><strong>The fair test is one league, one summer</strong>, with second-tier teams.</li>
+</ul>
+<h2>How this was made</h2>
+<p>Kamryn Tate asked for this project and directed it. Claude, an AI assistant, proposed the question, found the data, and wrote the SQL, code, dashboard and first draft of this page.</p>
+<h2>Source and license</h2>
+<p>Data: <a href="https://github.com/DeusExMachina1993/LoL-Draft" rel="noopener">LoL-Draft v2026.08</a> (CC BY-SA 4.0), adapted from <a href="https://lol.fandom.com" rel="noopener">Leaguepedia</a> (CC BY-SA 3.0). Figures here are shared under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. Riot Games does not endorse or sponsor this project.</p>
+<div class="gallery"><figure><img src="../assets/img/case/esports-dashboard.jpg" alt="The interactive dashboard" width="1600" height="1220" loading="lazy"><figcaption>The interactive dashboard</figcaption></figure></div>
+    </div>
+  </div>
+</article>
+<nav class="wrap next-case" aria-label="Next case study">
+  <span class="eyebrow">Next case study</span>
+  <a class="next" href="awards-night.html">Producing a wellness nonprofit&#x27;s awards night →</a>
+</nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-cta">
+    <h2>Let's build something people want to <span class="accent">play.</span></h2>
+    <div class="footer-bison">
+      <p class="bubble">Okay, that's the tour. Go say hi.</p>
+      <img src="../assets/img/bison/b_skid.png" alt="The Bison mascot skidding to a stop" width="220" height="165" loading="lazy">
+    </div>
+    <ul class="contact-list">
+      <li><a class="is-primary" href="mailto:kamryntate@gmail.com">kamryntate@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/kamryn-tate-b677ab204/" rel="noopener">LinkedIn ↗</a></li>
+      <li><a href="https://github.com/kamrynt" rel="noopener">GitHub ↗</a></li>
+      <li><a href="../resume.html">Resume →</a></li>
+    </ul>
+  </div>
+  <div class="wrap footer-meta">
+    <span>© <span data-year>2026</span> Kamryn Tate</span>
+    <span>The Bison: licensed character art, used with permission.</span>
+    <a href="../index.html?intro=1">Replay the intro</a>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>

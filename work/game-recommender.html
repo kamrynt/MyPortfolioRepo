@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A game recommender that reads what you mean · Kamryn Tate</title>
+<meta name="description" content="Describe a game in your own words and it finds matches among 1,098 titles. Then I tested it against plain keyword search.">
+<link rel="canonical" href="https://kamryntate.com/work/game-recommender.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kamryn Tate">
+<meta property="og:title" content="A game recommender that reads what you mean">
+<meta property="og:description" content="Describe a game in your own words and it finds matches among 1,098 titles. Then I tested it against plain keyword search.">
+<meta property="og:url" content="https://kamryntate.com/work/game-recommender.html">
+<meta property="og:image" content="https://kamryntate.com/assets/img/case/pinki-desktop.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15134F">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Mono:wght@400;500&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/case.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header>
+<nav class="site-nav has-line" aria-label="Main">
+  <a class="brand" href="../index.html">Kamryn Tate<span>*</span></a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../index.html#work" aria-current="page">Work</a></li>
+    <li><a href="../play.html">Play</a></li>
+    <li><a href="../about.html">About</a></li>
+    <li><a href="../resume.html">Resume</a></li>
+  </ul>
+</nav>
+</header>
+<main id="main">
+<article>
+  <div class="wrap case-head">
+    <a class="back-link" href="../index.html?role=data#work">← All work</a>
+    <h1>A game recommender that reads what you mean</h1>
+    <p class="case-lede">Describe a game in your own words and it finds matches among 1,098 titles. Then I tested it against plain keyword search.</p>
+    <figure class="case-hero"><img src="../assets/img/case/pinki-desktop.jpg" alt="Ask Pinki, the game recommender, on a desktop browser" width="1600" height="1000"></figure>
+  </div>
+  <div class="wrap case-layout">
+    <aside aria-label="Project facts"><dl class="facts"></dl></aside>
+    <div class="prose">
+<p><strong>Role:</strong> Data engineer
+<strong>Team:</strong> Richard Brobbey (full stack, interface and recommendation model)
+<strong>Timeline:</strong> April 2025. Browser version and accuracy test December 2026
+<strong>Tools:</strong> Python, pandas, Flask, SBERT, React
+<strong>Try it:</strong> https://kamrynt.github.io/NLP-GameRecs/
+<strong>Code:</strong> https://github.com/kamrynt/NLP-GameRecs</p>
+<h2>Result</h2>
+<p>Describe a game in your own words and it finds matches among 1,098 titles. In a test of 327 store descriptions with the title hidden, the right game was in the top three 58% of the time.</p>
+<p>The same test showed that a simpler keyword search did better, at 69%. That is the most useful thing I learned from it.</p>
+<h2>Problem</h2>
+<p>Store filters work if you already know the genre. They do not help someone who wants "a cozy game about running a farm with friends." We wanted search that understands a description.</p>
+<h2>What I did</h2>
+<p><strong>Built the data behind it.</strong> I committed the backend and the datasets: a table of 1,512 games and a Steam feature table of 12,624 rows, merged so each game had a description, genre and price.</p>
+<p><strong>Moved from filters to meaning.</strong> Our first version filtered by genre and price. Richard then built the version that uses SBERT, a language model that compares sentences by meaning.</p>
+<p><strong>Removed duplicates.</strong> The original merge listed 1,532 rows for 1,098 games. Left alone, 47% of test searches would have shown the same game twice in the top three.</p>
+<p><strong>Tested it against a simple baseline.</strong> The accuracy test compares SBERT with keyword search and with both combined.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Right game in the top three</th>
+<th>SBERT</th>
+<th>Keywords</th>
+<th>Combined</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Store descriptions, title hidden (327)</td>
+<td>58%</td>
+<td>69%</td>
+<td>70%</td>
+</tr>
+<tr>
+<td>Reworded descriptions (178)</td>
+<td>30%</td>
+<td>43%</td>
+<td>46%</td>
+</tr>
+<tr>
+<td>Reworded, names removed (178)</td>
+<td>21%</td>
+<td>30%</td>
+<td>31%</td>
+</tr>
+</tbody>
+</table></div>
+<h2>How this was made</h2>
+<p>Richard and I built the original in 2025. The browser version and the accuracy test were built with Claude in December 2026.</p>
+<div class="gallery"><figure><img src="../assets/img/case/pinki-phone.jpg" alt="Ask Pinki on a phone" width="390" height="842" loading="lazy"><figcaption>Ask Pinki on a phone</figcaption></figure></div>
+    </div>
+  </div>
+</article>
+<nav class="wrap next-case" aria-label="Next case study">
+  <span class="eyebrow">Next case study</span>
+  <a class="next" href="whisked-away.html">Whisked Away: a culinary school story you can play →</a>
+</nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-cta">
+    <h2>Let's build something people want to <span class="accent">play.</span></h2>
+    <div class="footer-bison">
+      <p class="bubble">Okay, that's the tour. Go say hi.</p>
+      <img src="../assets/img/bison/b_skid.png" alt="The Bison mascot skidding to a stop" width="220" height="165" loading="lazy">
+    </div>
+    <ul class="contact-list">
+      <li><a class="is-primary" href="mailto:kamryntate@gmail.com">kamryntate@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/kamryn-tate-b677ab204/" rel="noopener">LinkedIn ↗</a></li>
+      <li><a href="https://github.com/kamrynt" rel="noopener">GitHub ↗</a></li>
+      <li><a href="../resume.html">Resume →</a></li>
+    </ul>
+  </div>
+  <div class="wrap footer-meta">
+    <span>© <span data-year>2026</span> Kamryn Tate</span>
+    <span>The Bison: licensed character art, used with permission.</span>
+    <a href="../index.html?intro=1">Replay the intro</a>
+  </div>
+</footer>
+<script src="../assets/js/site.js" defer></script>
+</body>
+</html>
