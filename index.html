@@ -53,8 +53,8 @@
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-media">
     <video id="reel-video" muted loop playsinline data-autoplay autoplay preload="metadata"
-      src="assets/video/rb_intro.mp4" poster="assets/img/play/rb_campus2.jpg"
-      aria-label="Gameplay clip: Rogue Bison story intro"></video>
+      src="assets/video/reel-hero.mp4" poster="assets/img/play/reel-hero-poster.jpg"
+      aria-label="Showreel loop: games, events and data work"></video>
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-body">
@@ -74,15 +74,15 @@
     <p class="hero-copy" data-copy="marketing">Marketing strategist for brands people want to talk about. I founded Wavelet Studio and ran audits, campaigns and local SEO for small businesses, including a dry cleaner whose monthly Yelp visibility grew 5x.</p>
     <div class="btn-row">
       <a class="btn btn-primary" href="#work">See the work</a>
-      <a class="btn btn-ghost" href="play.html">Play something →</a>
+      <button type="button" class="btn btn-ghost" id="reel-open" aria-haspopup="dialog">▶ Watch the reel <span class="reel-len">1 min</span></button>
     </div>
     <div class="hero-foot">
       <a class="adventure-link" href="#adventure">Choose your<br>adventure ↓</a>
       <div class="reel-ctrl">
         <div aria-live="polite">
-          <div class="eyebrow">Now showing · <span id="reel-count">1 / 6</span></div>
-          <div class="reel-name" id="reel-name">Rogue Bison</div>
-          <div class="reel-line" id="reel-line">Trailer · story intro</div>
+          <div class="eyebrow">Now showing · <span id="reel-count">1 / 7</span></div>
+          <div class="reel-name" id="reel-name">Showreel</div>
+          <div class="reel-line" id="reel-line">Games, events and data in 20 seconds</div>
         </div>
         <div class="reel-buttons">
           <button type="button" id="reel-prev" aria-label="Previous clip">←</button>
@@ -489,6 +489,14 @@
   </div>
 </section>
 </main>
+
+<dialog class="reel-dialog" id="reel-dialog" aria-label="Kamryn Tate showreel">
+  <div class="reel-dialog-bar"><span class="eyebrow">Showreel · 1 min · sound on</span><button type="button" class="reel-close" id="reel-close" aria-label="Close the reel">✕</button></div>
+  <video id="reel-full" controls playsinline preload="none" poster="assets/img/play/reel-full-poster.jpg">
+    <source src="assets/video/reel-full.mp4" type="video/mp4">
+    Your browser can’t play this video. <a href="assets/video/reel-full.mp4">Download the reel</a>.
+  </video>
+</dialog>
 
 <footer class="site-footer">
   <div class="wrap footer-cta">

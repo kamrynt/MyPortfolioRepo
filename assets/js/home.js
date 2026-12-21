@@ -47,6 +47,7 @@
 
   /* ---------- Hero reel ---------- */
   var REELS = [
+    { src: 'assets/video/reel-hero.mp4', poster: 'assets/img/play/reel-hero-poster.jpg', name: 'Showreel', line: 'Games, events and data in 20 seconds' },
     { src: 'assets/video/rb_intro.mp4', poster: 'assets/img/play/rb_campus2.jpg', name: 'Rogue Bison', line: 'Trailer · story intro' },
     { src: 'assets/video/wa_title.mp4', poster: 'assets/img/play/wa_title.jpg', name: 'Whisked Away', line: 'Trailer · visual novel + cooking sim' },
     { src: 'assets/video/rb_eagle.mp4', poster: 'assets/img/play/rb_boss.jpg', name: 'Rogue Bison: Eagle boss', line: 'Stage 3, the library' },
@@ -109,6 +110,23 @@
   if (reduce.addEventListener) reduce.addEventListener('change', function () { setPaused(reduce.matches); });
   render();
   setPaused(paused);
+
+  /* ---------- Full reel (loads only when opened) ---------- */
+  var dlg = document.getElementById('reel-dialog');
+  var full = document.getElementById('reel-full');
+  var opener = document.getElementById('reel-open');
+  if (dlg && typeof dlg.showModal === 'function') {
+    opener.addEventListener('click', function () {
+      if (!paused) setPaused(true);
+      dlg.showModal();
+      var p = full.play(); if (p && p.catch) p.catch(function () {});
+    });
+    document.getElementById('reel-close').addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () { full.pause(); opener.focus(); });
+  } else if (opener) {
+    opener.addEventListener('click', function () { location.href = 'assets/video/reel-full.mp4'; });
+  }
 
   /* ---------- Game tabs ---------- */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
